@@ -19,18 +19,44 @@
       <a href="#recommend">Recommend</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <button id="themeToggle" class="theme-button" type="button" aria-label="Toggle theme">Light</button>
     </div>
   </nav>
 
   <main>
     <section class="hero section" id="home">
       <div class="hero-content">
+        <div class="hero-pills" aria-label="Highlights">
+          <span>🎧 Personalized music matching</span>
+          <span>🌈 Mood-led discovery</span>
+          <span>✨ Richer visuals</span>
+        </div>
         <p class="eyebrow">AI-powered music discovery</p>
         <h1>MoodTunes AI</h1>
-        <p class="subtitle">Find songs based on your mood and taste</p>
-        <a class="primary-button" href="#recommend">Start Recommendation</a>
+        <p class="subtitle">Find your next favorite soundtrack with cinematic visuals, smarter matching, and a polished listening experience.</p>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <p class="stat-label">Total songs</p>
+            <h3 id="totalSongsCount">{{ total_songs | default(0) }}</h3>
+          </div>
+          <div class="stat-card stat-hindi">
+            <p class="stat-label">Hindi hits</p>
+            <h3 id="hindiSongsCount">{{ hindi_songs | default(0) }}</h3>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Featured artists</p>
+            <h3>20+</h3>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-button" href="#recommend">Start Recommendation</a>
+          <a class="secondary-button ghost-button" href="#about">How it works</a>
+        </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
+        <div class="hero-bubble bubble-1"></div>
+        <div class="hero-bubble bubble-2"></div>
+        <div class="hero-bubble bubble-3"></div>
         <div class="vinyl">
           <span></span>
         </div>
@@ -49,6 +75,13 @@
             Favorite singer or artist
             <input type="text" id="artist" name="artist" placeholder="Example: Arijit Singh, Taylor Swift">
           </label>
+
+          <div class="preset-row" aria-label="Quick presets">
+            <button class="preset-chip" data-mood="Happy" data-language="Hindi" data-type="Pop" data-purpose="Traveling" type="button">✨ Weekend vibe</button>
+            <button class="preset-chip" data-mood="Peaceful" data-language="English" data-type="Lofi" data-purpose="Studying" type="button">📚 Study flow</button>
+            <button class="preset-chip" data-mood="Motivational" data-language="Hindi" data-type="Energetic" data-purpose="Gym" type="button">💪 Gym boost</button>
+            <button class="preset-chip" data-mood="Romantic" data-language="English" data-type="Slow" data-purpose="Relaxing" type="button">🌙 Cozy night</button>
+          </div>
 
           <div class="field-grid">
             <label>
@@ -114,6 +147,7 @@
           <div>
             <p class="eyebrow">Your queue</p>
             <h2>Recommended Songs</h2>
+            <p class="results-summary">Explore {{ total_songs }} songs, including {{ hindi_songs }} Hindi hits, and discover the best match for your mood.</p>
           </div>
         </div>
         <div class="loader hidden" id="loader">
@@ -121,7 +155,37 @@
           <p>Finding your perfect mix...</p>
         </div>
         <div class="message" id="message">Fill the form and your top matches will appear here.</div>
+        <div class="tool-row">
+          <input type="text" id="searchSongs" class="filter-input" placeholder="Search by song or artist">
+          <select id="sortBy" class="sort-select">
+            <option value="match">Best match</option>
+            <option value="energy">Energy</option>
+            <option value="language">Language</option>
+            <option value="artist">Artist</option>
+          </select>
+          <button class="preset-chip" id="clearFilters" type="button">Clear</button>
+          <button class="primary-button small-button" id="showAllSongs" type="button">Show All Songs</button>
+        </div>
         <div class="cards-grid" id="results"></div>
+        <div class="insight-panel" id="insightPanel"></div>
+      </div>
+    </section>
+
+    <section class="section featured-strip" aria-label="Featured picks">
+      <div class="featured-card">
+        <p class="eyebrow">Featured</p>
+        <h3>Curated mood playlists</h3>
+        <p>Jump straight into celebration, comfort, or focus with hand-picked transitions and energy shifts.</p>
+      </div>
+      <div class="featured-card">
+        <p class="eyebrow">Smart picks</p>
+        <h3>Why each song fits</h3>
+        <p>Every card now explains the vibe, energy, and listening purpose behind the recommendation.</p>
+      </div>
+      <div class="featured-card">
+        <p class="eyebrow">Fresh feel</p>
+        <h3>Elegant visuals</h3>
+        <p>The experience blends cinematic backgrounds, brighter cards, and richer listening cues.</p>
       </div>
     </section>
 
